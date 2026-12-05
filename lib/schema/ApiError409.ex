@@ -1,11 +1,20 @@
-defmodule Torngen.Client.Schema.CompanySearchParameter do
+defmodule Torngen.Client.Schema.ApiError409 do
   @moduledoc false
 
   @behaviour Torngen.Client.Schema
 
-  @type t :: String.t() | String.t()
+  @type t ::
+          Torngen.Client.Schema.ErrorEndpointClosedUntilAttackingPeriod.t()
+          | Torngen.Client.Schema.ErrorMustMigrateToOrganizedCrimesV2.t()
+          | Torngen.Client.Schema.ErrorRaceNotFinished.t()
+          | Torngen.Client.Schema.ErrorMustMigrateToCrimesV2.t()
 
-  @values [:string, "recruiting", "notRecruiting"]
+  @values [
+    ErrorEndpointClosedUntilAttackingPeriod,
+    ErrorMustMigrateToOrganizedCrimesV2,
+    ErrorRaceNotFinished,
+    ErrorMustMigrateToCrimesV2
+  ]
 
   @spec values() :: [t()]
   def values, do: @values
