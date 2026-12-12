@@ -2,10 +2,11 @@ defmodule Torngen.Client.Path.User.Revives do
   @moduledoc """
   Get your detailed revives.
 
-  Requires limited access key.
+  Requires minimal access key.
 
   ## Parmeters
   - filters: It's possible to use this query parameter to only get incoming or outgoing attacks / revives
+  - sortby: Field used for the sort, from & to query parameters
   - limit: N/A
   - sort: Sorted by the greatest timestamps
   - to: Timestamp that sets the upper limit for the data returned
@@ -13,7 +14,7 @@ defmodule Torngen.Client.Path.User.Revives do
   - striptags: Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
   - timestamp: Timestamp to bypass cache
   - comment: Comment for your tool/service/bot/website to be visible in the logs.
-  - key: API key (Limited)
+  - key: API key (Minimal)
 
   ## Response Module(s)
   - RevivesResponse
@@ -36,8 +37,14 @@ defmodule Torngen.Client.Path.User.Revives do
 
   @impl true
   defparameter :filters, value do
-    # It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+    # It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
     {:query, :filters, value}
+  end
+
+  @impl true
+  defparameter :sortby, value do
+    # Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+    {:query, :sortby, value}
   end
 
   @impl true
@@ -84,7 +91,7 @@ defmodule Torngen.Client.Path.User.Revives do
 
   @impl true
   defparameter :key, value do
-    # API key (Limited). It's not required to use this parameter when passing the API key via the Authorization header.
+    # API key (Minimal). It's not required to use this parameter when passing the API key via the Authorization header.
     {:query, :key, value}
   end
 

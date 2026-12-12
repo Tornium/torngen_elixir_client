@@ -1,38 +1,14 @@
-defmodule Torngen.Client.Schema.UserSearchParameter do
+defmodule Torngen.Client.Schema.ApiError500 do
   @moduledoc false
 
   @behaviour Torngen.Client.Schema
 
-  @type t :: String.t() | String.t() | String.t()
+  @type t ::
+          Torngen.Client.Schema.ErrorBackendError.t()
+          | Torngen.Client.Schema.ErrorKeyReadError.t()
+          | Torngen.Client.Schema.ErrorUnknown.t()
 
-  @values [
-    :string,
-    :string,
-    "married",
-    "notMarried",
-    "traveling",
-    "notTraveling",
-    "inFaction",
-    "notInFaction",
-    "inCompany",
-    "notInCompany",
-    "inHospital",
-    "notInHospital",
-    "inJail",
-    "notInJail",
-    "inFederalJail",
-    "notInFederalJail",
-    "male",
-    "female",
-    "enby",
-    "lastActionNow",
-    "lastActionRecent",
-    "lastActionHourAgo",
-    "lastActionDayAgo",
-    "lastActionWeekAgo",
-    "lastActionMonthAgo",
-    "lastActionYearAgo"
-  ]
+  @values [ErrorBackendError, ErrorKeyReadError, ErrorUnknown]
 
   @spec values() :: [t()]
   def values, do: @values

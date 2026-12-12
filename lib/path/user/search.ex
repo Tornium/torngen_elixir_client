@@ -2,7 +2,7 @@ defmodule Torngen.Client.Path.User.Search do
   @moduledoc """
   Search users by name or other criteria.
 
-  Requires public access key. This selection is standalone and cannot be used together with other selections. It's always limited to return just 25 records.
+  Requires public access key. This selection is standalone and cannot be used together with other selections. It's always limited to return just 25 records. Limited to 20 searches per minute per player; error 5 is returned once the limit is reached.
 
   ## Parmeters
   - name: Name to search for.
