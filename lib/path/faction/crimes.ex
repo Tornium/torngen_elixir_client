@@ -6,7 +6,8 @@ defmodule Torngen.Client.Path.Faction.Crimes do
 
   ## Parmeters
   - cat: Category of organized crimes returned
-  - filters: It's possible to set this parameter to specify a field used for the sort, from & to query parameters
+  - sortby: Field used for the sort, from & to query parameters
+  - filters: Replaced with 'sortby' query parameter
   - limit: N/A
   - offset: N/A
   - from: Timestamp that sets the lower limit for the data returned
@@ -42,8 +43,15 @@ defmodule Torngen.Client.Path.Faction.Crimes do
   end
 
   @impl true
+  defparameter :sortby, value do
+    # Field used for the sort, from & to query parameters. If not specified, the field will default to the category sorting as described above.
+    {:query, :sortby, value}
+  end
+
+  @impl true
+  @deprecated "See OpenAPI specification"
   defparameter :filters, value do
-    # It's possible to set this parameter to specify a field used for the sort, from & to query parameters. If not specified, the field will default to the category sorting as described above.
+    # Replaced with 'sortby' query parameter. Will be removed on 1st of July 2027.
     {:query, :filters, value}
   end
 
