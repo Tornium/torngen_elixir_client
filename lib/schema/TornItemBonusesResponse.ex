@@ -1,29 +1,27 @@
-defmodule Torngen.Client.Schema.UserFactionBalanceResponse do
+defmodule Torngen.Client.Schema.TornItemBonusesResponse do
   @moduledoc false
 
   use Torngen.Client.SchemaObjectAccess, deprecated: []
 
   @behaviour Torngen.Client.Schema
 
-  @keys [:factionBalance]
+  @keys [:itembonuses]
 
   defstruct [
-    :factionBalance
+    :itembonuses
   ]
 
   @type t :: %__MODULE__{
-          factionBalance: nil | Torngen.Client.Schema.UserFactionBalance.t()
+          itembonuses: [Torngen.Client.Schema.TornItemBonus.t()]
         }
 
   @impl true
   def parse(%{} = data) do
     %__MODULE__{
-      factionBalance:
+      itembonuses:
         data
-        |> Map.get("factionBalance")
-        |> Torngen.Client.Schema.parse(
-          {:one_of, [static: :null, ref: Torngen.Client.Schema.UserFactionBalance]}
-        )
+        |> Map.get("itembonuses")
+        |> Torngen.Client.Schema.parse({:array, {:ref, Torngen.Client.Schema.TornItemBonus}})
     }
   end
 
@@ -38,11 +36,8 @@ defmodule Torngen.Client.Schema.UserFactionBalanceResponse do
     |> Enum.all?()
   end
 
-  defp validate_key?(:factionBalance, value) do
-    Torngen.Client.Schema.validate?(
-      value,
-      {:one_of, [static: :null, ref: Torngen.Client.Schema.UserFactionBalance]}
-    )
+  defp validate_key?(:itembonuses, value) do
+    Torngen.Client.Schema.validate?(value, {:array, {:ref, Torngen.Client.Schema.TornItemBonus}})
   end
 
   @spec keys() :: list(atom())
