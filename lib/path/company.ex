@@ -20,6 +20,7 @@ defmodule Torngen.Client.Path.Company do
   - TimestampResponse
   - CompanyLookupResponse
   - CompanyStockResponse
+  - CompanyIncomeChartResponse
   - NewsResponse
   - CompanyProfileResponse
   - CompanyProfileResponseMixed
@@ -37,6 +38,7 @@ defmodule Torngen.Client.Path.Company do
     TimestampResponse,
     CompanyLookupResponse,
     CompanyStockResponse,
+    CompanyIncomeChartResponse,
     NewsResponse,
     CompanyProfileResponse,
     CompanyProfileResponseMixed,

@@ -2,7 +2,7 @@ defmodule Torngen.Client.Path.Faction.News do
   @moduledoc """
   Get your faction's news details.
 
-  Requires minimal access key with faction API access permissions. It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.
+  Requires minimal access key with faction API access permissions. It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys. Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending.
 
   ## Parmeters
   - striptags: Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
@@ -12,11 +12,12 @@ defmodule Torngen.Client.Path.Faction.News do
   - from: Timestamp that sets the lower limit for the data returned
   - cat: News category type
   - timestamp: Timestamp to bypass cache
+  - nanostamp: Nanosecond cursor for pagination, returned as `_metadata.nanostamp`
   - comment: Comment for your tool/service/bot/website to be visible in the logs.
   - key: API key (Minimal)
 
   ## Response Module(s)
-  - NewsResponse
+  - FactionNewsResponse
   """
 
   import Torngen.Client.Path, only: [defparameter: 3]
@@ -24,7 +25,7 @@ defmodule Torngen.Client.Path.Faction.News do
   @behaviour Torngen.Client.Path
 
   @path "faction/news"
-  @response_modules [NewsResponse]
+  @response_modules [FactionNewsResponse]
 
   Module.register_attribute(__MODULE__, :parameter_keys, accumulate: true)
 
@@ -74,6 +75,12 @@ defmodule Torngen.Client.Path.Faction.News do
   defparameter :timestamp, value do
     # Timestamp to bypass cache
     {:query, :timestamp, value}
+  end
+
+  @impl true
+  defparameter :nanostamp, value do
+    # Nanosecond cursor for pagination, returned as `_metadata.nanostamp`. Pass it back (without `to`) to continue from the exact position with no skipped or repeated entries; it also bypasses the limitation when more than 100 entries share the same second.
+    {:query, :nanostamp, value}
   end
 
   @impl true

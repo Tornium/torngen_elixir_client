@@ -5,20 +5,22 @@ defmodule Torngen.Client.Schema.FactionCrimeRewardPayout do
 
   @behaviour Torngen.Client.Schema
 
-  @keys [:type, :percentage, :paid_by, :paid_at]
+  @keys [:type, :percentage, :paid_by, :paid_at, :amount]
 
   defstruct [
     :type,
     :percentage,
     :paid_by,
-    :paid_at
+    :paid_at,
+    :amount
   ]
 
   @type t :: %__MODULE__{
           type: Torngen.Client.Schema.FactionOrganizedCrimePayoutType.t(),
           percentage: integer() | float(),
           paid_by: Torngen.Client.Schema.UserId.t(),
-          paid_at: integer()
+          paid_at: integer(),
+          amount: nil | integer()
         }
 
   @impl true
@@ -36,7 +38,11 @@ defmodule Torngen.Client.Schema.FactionCrimeRewardPayout do
         data
         |> Map.get("paid_by")
         |> Torngen.Client.Schema.parse({:ref, Torngen.Client.Schema.UserId}),
-      paid_at: data |> Map.get("paid_at") |> Torngen.Client.Schema.parse({:static, :integer})
+      paid_at: data |> Map.get("paid_at") |> Torngen.Client.Schema.parse({:static, :integer}),
+      amount:
+        data
+        |> Map.get("amount")
+        |> Torngen.Client.Schema.parse({:one_of, [static: :null, static: :integer]})
     }
   end
 
@@ -68,6 +74,10 @@ defmodule Torngen.Client.Schema.FactionCrimeRewardPayout do
 
   defp validate_key?(:paid_at, value) do
     Torngen.Client.Schema.validate?(value, {:static, :integer})
+  end
+
+  defp validate_key?(:amount, value) do
+    Torngen.Client.Schema.validate?(value, {:one_of, [static: :null, static: :integer]})
   end
 
   @spec keys() :: list(atom())
