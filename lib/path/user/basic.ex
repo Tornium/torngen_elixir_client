@@ -2,9 +2,10 @@ defmodule Torngen.Client.Path.User.Basic do
   @moduledoc """
   Get your basic profile information.
 
-  Requires public access key.
+  Requires public access key. Use the 'name' parameter to get the basic profile of another player by their name.
 
   ## Parmeters
+  - name: Player name to look up
   - striptags: Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
   - timestamp: Timestamp to bypass cache
   - comment: Comment for your tool/service/bot/website to be visible in the logs.
@@ -28,6 +29,12 @@ defmodule Torngen.Client.Path.User.Basic do
 
   @impl true
   def path_selection(), do: Torngen.Client.Path.path_selection(@path)
+
+  @impl true
+  defparameter :name, value do
+    # Player name to look up. The whole name must match; upper and lower case are ignored.
+    {:query, :name, value}
+  end
 
   @impl true
   defparameter :striptags, value do

@@ -1,11 +1,13 @@
-defmodule Torngen.Client.Schema.Parameters do
+defmodule Torngen.Client.Schema.ApiError503 do
   @moduledoc false
 
   @behaviour Torngen.Client.Schema
 
-  @type t :: String.t() | String.t()
+  @type t ::
+          Torngen.Client.Schema.ErrorClosedTemporarily.t()
+          | Torngen.Client.Schema.ErrorApiDisabled.t()
 
-  @values [:string, "destroyed", "notDestroyed", "recruiting", "notRecruiting"]
+  @values [ErrorClosedTemporarily, ErrorApiDisabled]
 
   @spec values() :: [t()]
   def values, do: @values

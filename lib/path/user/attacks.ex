@@ -2,10 +2,11 @@ defmodule Torngen.Client.Path.User.Attacks do
   @moduledoc """
   Get your detailed attacks.
 
-  Requires limited access key.
+  Requires limited access key. Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started.
 
   ## Parmeters
   - filters: It's possible to use this query parameter to only get incoming or outgoing attacks / revives
+  - sortby: Field used for the sort, from & to query parameters
   - limit: N/A
   - sort: Sorted by the greatest timestamps
   - to: Timestamp that sets the upper limit for the data returned
@@ -35,8 +36,14 @@ defmodule Torngen.Client.Path.User.Attacks do
 
   @impl true
   defparameter :filters, value do
-    # It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+    # It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives. 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
     {:query, :filters, value}
+  end
+
+  @impl true
+  defparameter :sortby, value do
+    # Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+    {:query, :sortby, value}
   end
 
   @impl true

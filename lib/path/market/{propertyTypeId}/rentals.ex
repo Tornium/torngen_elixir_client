@@ -2,10 +2,11 @@ defmodule Torngen.Client.Path.Market.PropertyTypeId.Rentals do
   @moduledoc """
   Get properties rental listings.
 
-  <b>Globally cached selection.</b> Requires public access key.
+  <b>Globally cached selection (1 hour).</b> Requires public access key.
 
   ## Parmeters
   - propertyTypeId: Property type id
+  - sortby: Field the listings are sorted by, in the direction of 'sort'
   - offset: N/A
   - limit: N/A
   - sort: Sorted by the greatest timestamps
@@ -36,6 +37,12 @@ defmodule Torngen.Client.Path.Market.PropertyTypeId.Rentals do
   defparameter :propertyTypeId, value do
     # Property type id
     {:path, :propertyTypeId, value}
+  end
+
+  @impl true
+  defparameter :sortby, value do
+    # Field the listings are sorted by, in the direction of 'sort'. With the default 'happy', listings are sorted by happy from highest to lowest, and 'sort' sets the direction of the cost per day within the same happy.
+    {:query, :sortby, value}
   end
 
   @impl true

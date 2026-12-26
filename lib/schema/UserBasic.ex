@@ -5,20 +5,24 @@ defmodule Torngen.Client.Schema.UserBasic do
 
   @behaviour Torngen.Client.Schema
 
-  @keys [:status, :name, :level, :id, :gender]
+  @keys [:status, :role, :name, :level, :is_banned, :id, :gender]
 
   defstruct [
     :status,
+    :role,
     :name,
     :level,
+    :is_banned,
     :id,
     :gender
   ]
 
   @type t :: %__MODULE__{
           status: Torngen.Client.Schema.UserStatus.t(),
+          role: Torngen.Client.Schema.UserRoleEnum.t(),
           name: String.t(),
           level: integer(),
+          is_banned: boolean(),
           id: Torngen.Client.Schema.UserId.t(),
           gender: Torngen.Client.Schema.UserGenderEnum.t()
         }
@@ -30,8 +34,13 @@ defmodule Torngen.Client.Schema.UserBasic do
         data
         |> Map.get("status")
         |> Torngen.Client.Schema.parse({:ref, Torngen.Client.Schema.UserStatus}),
+      role:
+        data
+        |> Map.get("role")
+        |> Torngen.Client.Schema.parse({:ref, Torngen.Client.Schema.UserRoleEnum}),
       name: data |> Map.get("name") |> Torngen.Client.Schema.parse({:static, :string}),
       level: data |> Map.get("level") |> Torngen.Client.Schema.parse({:static, :integer}),
+      is_banned: data |> Map.get("is_banned") |> Torngen.Client.Schema.parse({:static, :boolean}),
       id:
         data |> Map.get("id") |> Torngen.Client.Schema.parse({:ref, Torngen.Client.Schema.UserId}),
       gender:
@@ -56,12 +65,20 @@ defmodule Torngen.Client.Schema.UserBasic do
     Torngen.Client.Schema.validate?(value, {:ref, Torngen.Client.Schema.UserStatus})
   end
 
+  defp validate_key?(:role, value) do
+    Torngen.Client.Schema.validate?(value, {:ref, Torngen.Client.Schema.UserRoleEnum})
+  end
+
   defp validate_key?(:name, value) do
     Torngen.Client.Schema.validate?(value, {:static, :string})
   end
 
   defp validate_key?(:level, value) do
     Torngen.Client.Schema.validate?(value, {:static, :integer})
+  end
+
+  defp validate_key?(:is_banned, value) do
+    Torngen.Client.Schema.validate?(value, {:static, :boolean})
   end
 
   defp validate_key?(:id, value) do
