@@ -22,7 +22,7 @@ defmodule Torngen.Client.Schema.AuctionHouseListing do
           seller: Torngen.Client.Schema.BasicUser.t(),
           price: integer(),
           item:
-            Torngen.Client.Schema.TornItemDetails.t()
+            Torngen.Client.Schema.AuctionHouseItemDetails.t()
             | Torngen.Client.Schema.AuctionHouseStackableItem.t(),
           id: Torngen.Client.Schema.AuctionListingId.t(),
           buyer: Torngen.Client.Schema.BasicUser.t(),
@@ -44,7 +44,7 @@ defmodule Torngen.Client.Schema.AuctionHouseListing do
         |> Torngen.Client.Schema.parse(
           {:one_of,
            [
-             ref: Torngen.Client.Schema.TornItemDetails,
+             ref: Torngen.Client.Schema.AuctionHouseItemDetails,
              ref: Torngen.Client.Schema.AuctionHouseStackableItem
            ]}
         ),
@@ -88,7 +88,7 @@ defmodule Torngen.Client.Schema.AuctionHouseListing do
       value,
       {:one_of,
        [
-         ref: Torngen.Client.Schema.TornItemDetails,
+         ref: Torngen.Client.Schema.AuctionHouseItemDetails,
          ref: Torngen.Client.Schema.AuctionHouseStackableItem
        ]}
     )
