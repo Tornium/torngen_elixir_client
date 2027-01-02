@@ -5,12 +5,13 @@ defmodule Torngen.Client.Schema.FactionCrimeUser do
 
   @behaviour Torngen.Client.Schema
 
-  @keys [:progress, :outcome_duration, :outcome, :joined_at, :item_outcome, :id]
+  @keys [:progress, :outcome_duration, :outcome, :name, :joined_at, :item_outcome, :id]
 
   defstruct [
     :progress,
     :outcome_duration,
     :outcome,
+    :name,
     :joined_at,
     :item_outcome,
     :id
@@ -20,6 +21,7 @@ defmodule Torngen.Client.Schema.FactionCrimeUser do
           progress: integer() | float(),
           outcome_duration: nil | nil | integer(),
           outcome: nil | Torngen.Client.Schema.FactionCrimeUserOutcome.t(),
+          name: String.t(),
           joined_at: integer(),
           item_outcome: nil | Torngen.Client.Schema.FactionCrimeUserItemOutcome.t(),
           id: Torngen.Client.Schema.UserId.t()
@@ -41,6 +43,7 @@ defmodule Torngen.Client.Schema.FactionCrimeUser do
         |> Torngen.Client.Schema.parse(
           {:one_of, [static: :null, ref: Torngen.Client.Schema.FactionCrimeUserOutcome]}
         ),
+      name: data |> Map.get("name") |> Torngen.Client.Schema.parse({:static, :string}),
       joined_at: data |> Map.get("joined_at") |> Torngen.Client.Schema.parse({:static, :integer}),
       item_outcome:
         data
@@ -77,6 +80,10 @@ defmodule Torngen.Client.Schema.FactionCrimeUser do
       value,
       {:one_of, [static: :null, ref: Torngen.Client.Schema.FactionCrimeUserOutcome]}
     )
+  end
+
+  defp validate_key?(:name, value) do
+    Torngen.Client.Schema.validate?(value, {:static, :string})
   end
 
   defp validate_key?(:joined_at, value) do

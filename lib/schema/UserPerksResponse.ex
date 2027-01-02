@@ -35,9 +35,9 @@ defmodule Torngen.Client.Schema.UserPerksResponse do
            %{
              property: {:array, {:static, :string}},
              education: {:array, {:static, :string}},
+             stock: {:array, {:static, :string}},
              faction: {:array, {:static, :string}},
              job: {:array, {:static, :string}},
-             stock: {:array, {:static, :string}},
              merit: {:array, {:static, :string}},
              enhancer: {:array, {:static, :string}},
              book: {:array, {:static, :string}}
@@ -64,9 +64,9 @@ defmodule Torngen.Client.Schema.UserPerksResponse do
        %{
          property: {:array, {:static, :string}},
          education: {:array, {:static, :string}},
+         stock: {:array, {:static, :string}},
          faction: {:array, {:static, :string}},
          job: {:array, {:static, :string}},
-         stock: {:array, {:static, :string}},
          merit: {:array, {:static, :string}},
          enhancer: {:array, {:static, :string}},
          book: {:array, {:static, :string}}

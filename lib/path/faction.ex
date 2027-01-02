@@ -13,6 +13,7 @@ defmodule Torngen.Client.Path.Faction do
   - to: Timestamp that sets the upper limit for the data returned
   - cat: Selection category
   - stat: Stat category
+  - sortby: N/A
   - filters: N/A
   - striptags: Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
   - sort: Sorted by the greatest timestamps
@@ -41,6 +42,7 @@ defmodule Torngen.Client.Path.Faction do
   - FactionRankedWarReportResponse
   - FactionWarfareResponse
   - FactionRaidsResponse
+  - FactionOcHistoryResponse
   - FactionCrimeResponse
   - FactionCrimesResponse
   - FactionChainReportResponse
@@ -56,7 +58,8 @@ defmodule Torngen.Client.Path.Faction do
   - AttacksResponse
   - FactionTerritoryWarsHistoryResponse
   - RevivesResponse
-  - NewsResponse
+  - FactionHeadlinesResponse
+  - FactionNewsResponse
   - FactionWarsResponse
   - FactionBasicResponse
   - FactionMembersResponse
@@ -88,6 +91,7 @@ defmodule Torngen.Client.Path.Faction do
     FactionRankedWarReportResponse,
     FactionWarfareResponse,
     FactionRaidsResponse,
+    FactionOcHistoryResponse,
     FactionCrimeResponse,
     FactionCrimesResponse,
     FactionChainReportResponse,
@@ -103,7 +107,8 @@ defmodule Torngen.Client.Path.Faction do
     AttacksResponse,
     FactionTerritoryWarsHistoryResponse,
     RevivesResponse,
-    NewsResponse,
+    FactionHeadlinesResponse,
+    FactionNewsResponse,
     FactionWarsResponse,
     FactionBasicResponse,
     FactionMembersResponse,
@@ -164,6 +169,12 @@ defmodule Torngen.Client.Path.Faction do
   defparameter :stat, value do
     # Stat category
     {:query, :stat, value}
+  end
+
+  @impl true
+  defparameter :sortby, value do
+    # N/A
+    {:query, :sortby, value}
   end
 
   @impl true

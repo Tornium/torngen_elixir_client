@@ -40,7 +40,7 @@ defmodule Torngen.Client.Path.Faction.Search do
 
   @impl true
   defparameter :filters, value do
-    # A filtering query parameter allowing a comma-separated list of filters.    * Each filter can be one of the following:  * Fixed options: `destroyed`, `notDestroyed`, `recruiting`, `notRecruiting`  * Dynamic options: `fieldName`+`condition`+`number`. Each dynamic filter is made out of 3 parts separated by colon `:`:  * * `fieldName` is one of: `id`, `respect`, `members`, `membersMax`  * * `condition` is one of: `=`, `!=`, `<`, `<=`, `>=`, `>`, `Equal`, `NotEqual`, `Less`, `LessOrEqual`, `GreaterOrEqual`, `Greater`  * * `number`: any integer value  * Examples:  * `filters=destroyed`,  * `filters=notDestroyed,recruiting`,  * `filters=respect:>=:20000,id:<:100,notRecruiting`
+    # A filtering query parameter allowing a comma-separated list of filters.    * Each filter can be one of the following:  * Fixed options: `destroyed`, `notDestroyed`, `recruiting`, `notRecruiting`  * Dynamic options: `fieldName`+`condition`+`number`. Each dynamic filter is made out of 3 parts separated by colon `:`:  * * `fieldName` is one of: `id`, `respect`, `members`, `membersMax`  * * `condition` is one of: `=`, `!=`, `<`, `<=`, `>=`, `>`, `Equal`, `NotEqual`, `Less`, `LessOrEqual`, `GreaterOrEqual`, `Greater`  * * `number`: any integer value  * Examples:  * `filters=destroyed`,  * `filters=notDestroyed,recruiting`,  * `filters=respect:>=:20000,id:<:100,notRecruiting`  * Note: the `membersMax` filter can use an outdated member capacity for some factions, so a faction may be missing from the results even though its `members_max` matches the filter.
     {:query, :filters, value}
   end
 

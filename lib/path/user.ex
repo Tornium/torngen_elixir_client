@@ -23,8 +23,12 @@ defmodule Torngen.Client.Path.User do
 
   ## Response Module(s)
   - TimestampResponse
-  - UserInventoryResponse
   - UserLookupResponse
+  - UserCriminalRecordResponse
+  - UserAuctionHouseResponse
+  - UserDisplayResponse
+  - UserBazaarResponse
+  - UserInventoryResponse
   - UserNewMessagesResponse
   - UserMessagesResponse
   - UserEventsResponse
@@ -38,14 +42,19 @@ defmodule Torngen.Client.Path.User do
   - UserJobPointsResponse
   - UserMoneyResponse
   - UserNetworthResponse
+  - UserHalloweenResponse
+  - UserChristmasTownResponse
   - UserCasinoResponse
   - AttacksFullResponse
   - UserVirusResponse
+  - UserTravelInventoryResponse
   - UserTravelResponse
   - UserRefillsResponse
+  - UserReferralsResponse
   - UserPerksResponse
   - UserNotificationsResponse
   - UserCooldownsResponse
+  - UserBloodTypeResponse
   - UserBarsResponse
   - AttacksResponse
   - UserItemModsResponse
@@ -53,6 +62,7 @@ defmodule Torngen.Client.Path.User do
   - UserPersonalStatsResponse
   - UserMissionsResponse
   - UserEquipmentResponse
+  - UserPlayerListsResponse
   - UserListResponse
   - UserItemMarketResponse
   - UserIconsResponse
@@ -62,11 +72,12 @@ defmodule Torngen.Client.Path.User do
   - UserProfileResponse
   - RevivesFullResponse
   - UserMeritsResponse
+  - UserMedalsDetailedResponse
   - UserMedalsResponse
+  - UserHonorsDetailedResponse
   - UserHonorsResponse
   - RevivesResponse
   - UserBasicResponse
-  - UserFactionBalanceResponse
   - UserPropertiesResponse
   - UserJobRanksResponse
   - UserBountiesResponse
@@ -97,8 +108,12 @@ defmodule Torngen.Client.Path.User do
   @path "user"
   @response_modules [
     TimestampResponse,
-    UserInventoryResponse,
     UserLookupResponse,
+    UserCriminalRecordResponse,
+    UserAuctionHouseResponse,
+    UserDisplayResponse,
+    UserBazaarResponse,
+    UserInventoryResponse,
     UserNewMessagesResponse,
     UserMessagesResponse,
     UserEventsResponse,
@@ -112,14 +127,19 @@ defmodule Torngen.Client.Path.User do
     UserJobPointsResponse,
     UserMoneyResponse,
     UserNetworthResponse,
+    UserHalloweenResponse,
+    UserChristmasTownResponse,
     UserCasinoResponse,
     AttacksFullResponse,
     UserVirusResponse,
+    UserTravelInventoryResponse,
     UserTravelResponse,
     UserRefillsResponse,
+    UserReferralsResponse,
     UserPerksResponse,
     UserNotificationsResponse,
     UserCooldownsResponse,
+    UserBloodTypeResponse,
     UserBarsResponse,
     AttacksResponse,
     UserItemModsResponse,
@@ -127,6 +147,7 @@ defmodule Torngen.Client.Path.User do
     UserPersonalStatsResponse,
     UserMissionsResponse,
     UserEquipmentResponse,
+    UserPlayerListsResponse,
     UserListResponse,
     UserItemMarketResponse,
     UserIconsResponse,
@@ -136,11 +157,12 @@ defmodule Torngen.Client.Path.User do
     UserProfileResponse,
     RevivesFullResponse,
     UserMeritsResponse,
+    UserMedalsDetailedResponse,
     UserMedalsResponse,
+    UserHonorsDetailedResponse,
     UserHonorsResponse,
     RevivesResponse,
     UserBasicResponse,
-    UserFactionBalanceResponse,
     UserPropertiesResponse,
     UserJobRanksResponse,
     UserBountiesResponse,

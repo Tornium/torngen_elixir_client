@@ -20,6 +20,7 @@ defmodule Torngen.Client.Path.Forum do
   ## Response Module(s)
   - TimestampResponse
   - ForumLookupResponse
+  - ForumSearchResponse
   - ForumPostsResponse
   - ForumThreadResponse
   - ForumThreadsResponse
@@ -34,6 +35,7 @@ defmodule Torngen.Client.Path.Forum do
   @response_modules [
     TimestampResponse,
     ForumLookupResponse,
+    ForumSearchResponse,
     ForumPostsResponse,
     ForumThreadResponse,
     ForumThreadsResponse,

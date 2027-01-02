@@ -14,7 +14,7 @@ defmodule Torngen.Client.Schema.FactionSlotPositionInfo do
   ]
 
   @type t :: %__MODULE__{
-          number: integer(),
+          number: nil | integer(),
           label: String.t(),
           id: Torngen.Client.Schema.TornOrganizedCrimePositionId.t()
         }
@@ -22,7 +22,8 @@ defmodule Torngen.Client.Schema.FactionSlotPositionInfo do
   @impl true
   def parse(%{} = data) do
     %__MODULE__{
-      number: data |> Map.get("number") |> Torngen.Client.Schema.parse({:static, :integer}),
+      number:
+        data |> Map.get("number") |> Torngen.Client.Schema.parse({:one_of, [static: :integer]}),
       label: data |> Map.get("label") |> Torngen.Client.Schema.parse({:static, :string}),
       id:
         data

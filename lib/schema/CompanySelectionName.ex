@@ -10,11 +10,11 @@ defmodule Torngen.Client.Schema.CompanySelectionName do
     "applications",
     "companies",
     "employees",
-    "lookup",
+    "incomechart",
     "news",
     "profile",
-    "snapshot",
     "stock",
+    "lookup",
     "timestamp"
   ]
 

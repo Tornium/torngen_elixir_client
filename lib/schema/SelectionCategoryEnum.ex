@@ -6,10 +6,17 @@ defmodule Torngen.Client.Schema.SelectionCategoryEnum do
   @type t ::
           Torngen.Client.Schema.RacingRaceTypeEnum.t()
           | Torngen.Client.Schema.PersonalStatsCategoryEnum.t()
+          | Torngen.Client.Schema.UserPlayerListsCategoryEnum.t()
           | Torngen.Client.Schema.UserListEnum.t()
           | Torngen.Client.Schema.ReportTypeEnum.t()
 
-  @values [RacingRaceTypeEnum, PersonalStatsCategoryEnum, UserListEnum, ReportTypeEnum]
+  @values [
+    RacingRaceTypeEnum,
+    PersonalStatsCategoryEnum,
+    UserPlayerListsCategoryEnum,
+    UserListEnum,
+    ReportTypeEnum
+  ]
 
   @spec values() :: [t()]
   def values, do: @values

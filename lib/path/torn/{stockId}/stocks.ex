@@ -2,10 +2,11 @@ defmodule Torngen.Client.Path.Torn.StockId.Stocks do
   @moduledoc """
   Get specific stock with chart history.
 
-  Requires public access key.
+  Requires public access key. The 'cat' parameter selects the period of 'chart.history', which is the last hour by default.
 
   ## Parmeters
   - stockId: Stock id
+  - cat: Period of the chart history
   - timestamp: Timestamp to bypass cache
   - comment: Comment for your tool/service/bot/website to be visible in the logs.
   - key: API key (Public)
@@ -33,6 +34,12 @@ defmodule Torngen.Client.Path.Torn.StockId.Stocks do
   defparameter :stockId, value do
     # Stock id
     {:path, :stockId, value}
+  end
+
+  @impl true
+  defparameter :cat, value do
+    # Period of the chart history. Defaults to 'hour'.
+    {:query, :cat, value}
   end
 
   @impl true
