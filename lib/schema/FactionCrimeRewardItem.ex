@@ -5,14 +5,16 @@ defmodule Torngen.Client.Schema.FactionCrimeRewardItem do
 
   @behaviour Torngen.Client.Schema
 
-  @keys [:quantity, :id]
+  @keys [:uids, :quantity, :id]
 
   defstruct [
+    :uids,
     :quantity,
     :id
   ]
 
   @type t :: %__MODULE__{
+          uids: [Torngen.Client.Schema.ItemUid.t()],
           quantity: integer(),
           id: Torngen.Client.Schema.ItemId.t()
         }
@@ -20,6 +22,10 @@ defmodule Torngen.Client.Schema.FactionCrimeRewardItem do
   @impl true
   def parse(%{} = data) do
     %__MODULE__{
+      uids:
+        data
+        |> Map.get("uids")
+        |> Torngen.Client.Schema.parse({:array, {:ref, Torngen.Client.Schema.ItemUid}}),
       quantity: data |> Map.get("quantity") |> Torngen.Client.Schema.parse({:static, :integer}),
       id:
         data |> Map.get("id") |> Torngen.Client.Schema.parse({:ref, Torngen.Client.Schema.ItemId})
@@ -35,6 +41,10 @@ defmodule Torngen.Client.Schema.FactionCrimeRewardItem do
     |> Enum.map(fn key -> {key, Map.get(data, Atom.to_string(key))} end)
     |> Enum.map(fn {key, value} -> validate_key?(key, value) end)
     |> Enum.all?()
+  end
+
+  defp validate_key?(:uids, value) do
+    Torngen.Client.Schema.validate?(value, {:array, {:ref, Torngen.Client.Schema.ItemUid}})
   end
 
   defp validate_key?(:quantity, value) do

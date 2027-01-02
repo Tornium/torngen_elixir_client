@@ -2,7 +2,7 @@ defmodule Torngen.Client.Path.User.List do
   @moduledoc """
   Get your friends, enemies or targets list.
 
-  Requires limited access key.
+  This selection is replaced by 'user' -> 'playerlists' and will be removed on 1st of June 2027. Requires limited access key.
 
   ## Parmeters
   - cat: Select list type

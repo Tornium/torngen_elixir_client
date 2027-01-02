@@ -17,6 +17,10 @@ defmodule Torngen.Client.Schema.KeyLogResponse do
               type: String.t(),
               timestamp: integer(),
               selections: String.t(),
+              parameters: [
+                %{value: String.t(), name: Torngen.Client.Schema.KeyLogParameterNameEnum.t()}
+              ],
+              is_cached: boolean(),
               ip: String.t(),
               id: nil | String.t() | integer(),
               comment: nil | nil | String.t()
@@ -39,7 +43,15 @@ defmodule Torngen.Client.Schema.KeyLogResponse do
               type: {:static, :string},
               ip: {:static, :string},
               comment: {:one_of, [static: :null, one_of: [static: :null, static: :string]]},
-              selections: {:static, :string}
+              parameters:
+                {:array,
+                 {:object,
+                  %{
+                    name: {:ref, Torngen.Client.Schema.KeyLogParameterNameEnum},
+                    value: {:static, :string}
+                  }}},
+              selections: {:static, :string},
+              is_cached: {:static, :boolean}
             }}}
         )
     }
@@ -67,7 +79,15 @@ defmodule Torngen.Client.Schema.KeyLogResponse do
           type: {:static, :string},
           ip: {:static, :string},
           comment: {:one_of, [static: :null, one_of: [static: :null, static: :string]]},
-          selections: {:static, :string}
+          parameters:
+            {:array,
+             {:object,
+              %{
+                name: {:ref, Torngen.Client.Schema.KeyLogParameterNameEnum},
+                value: {:static, :string}
+              }}},
+          selections: {:static, :string},
+          is_cached: {:static, :boolean}
         }}}
     )
   end
